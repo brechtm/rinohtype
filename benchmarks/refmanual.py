@@ -65,7 +65,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import tracemalloc
 
 from pathlib import Path
 
@@ -171,6 +170,8 @@ def measure_under_bytecode_steps(main):
 
 
 def measure_under_tracemalloc(document, out_dir):
+    import tracemalloc      # not available on all interpreters, such as PyPy
+
     tracemalloc.start()
     render(document, out_dir)
     print(tracemalloc.get_traced_memory()[1])     # the peak

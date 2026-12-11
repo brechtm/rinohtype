@@ -49,12 +49,17 @@ so a change in clock speed or system load affects both sides equally.
 
 The measured time is CPU time (``time.process_time()``); compare the medians.
 ``--verbose`` prints every sample.
+
+The steps measurements are skipped when the interpreter does not report
+bytecode instruction events (such as PyPy), so that the timings can still be
+compared between interpreters.
 """
 
 
 import argparse
 import glob
 import os
+import platform
 import shutil
 import statistics
 import subprocess
@@ -81,6 +86,22 @@ DOCUMENT_STEPS = tuple(document + '-steps' for document in DOCUMENTS)
 MEASUREMENTS = (('fonts', 'render', 'steps')
                 + tuple(kind for document in DOCUMENTS
                         for kind in (document, document + '-steps')))
+
+#: the measurements that count the executed bytecode instructions
+STEPS = ('steps',) + DOCUMENT_STEPS
+
+
+def supports_bytecode_steps():
+    """Whether this interpreter reports executed bytecode instructions
+
+    Counting relies on ``sys.monitoring``'s ``INSTRUCTION`` events, which are
+    emitted by CPython 3.12 and newer. PyPy provides the ``sys.monitoring``
+    module, but does not emit instruction events."""
+    monitoring = getattr(sys, 'monitoring', None)
+    return (sys.implementation.name == 'cpython'
+            and monitoring is not None
+            and hasattr(monitoring.events, 'INSTRUCTION'))
+
 
 SAMPLE_TEXT = ('The quick brown fox jumps over the lazy dog. '
                'AVATAR Wonderful Typography, 0123456789!?\u00e9')
@@ -277,6 +298,13 @@ def main():
             baseline_src = add_worktree(args.baseline, worktree)
         samples = {}
         for kind in MEASUREMENTS:
+            if kind in STEPS and not supports_bytecode_steps():
+                if kind == 'steps':
+                    print('{} does not support counting bytecode steps; '
+                          'skipping the steps measurements'
+                          .format(platform.python_implementation()),
+                          file=sys.stderr)
+                continue
             out_dir = temp_dir / kind
             out_dir.mkdir()
             current, baseline = [], []
