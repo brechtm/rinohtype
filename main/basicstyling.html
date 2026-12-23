@@ -1212,9 +1212,9 @@ configuration for the Book template:</p>
 <span class="na">language</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">fr</span>
 
 <span class="k">[STRINGS]</span>
-<span class="na">@contents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;Contents&#39;</span>
-<span class="na">@caution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;Careful!&#39;</span>
-<span class="na">@warning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&#39;Please be warned&#39;</span>
+<span class="na">@contents</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'Contents'</span>
+<span class="na">@caution</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'Careful!'</span>
+<span class="na">@warning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">'Please be warned'</span>
 
 <span class="k">[VARIABLES]</span>
 <span class="na">paper_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">A5</span>
@@ -1301,16 +1301,16 @@ the template file using <code class="xref py py-class docutils literal notransla
 
 <span class="c1"># the parser builds a rinohtype document tree</span>
 <span class="n">parser</span> <span class="o">=</span> <span class="n">ReStructuredTextReader</span><span class="p">()</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;my_document.rst&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'my_document.rst'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
     <span class="n">document_tree</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
 
 <span class="c1"># load the article template configuration file</span>
 <span class="n">script_path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
-<span class="n">config</span> <span class="o">=</span> <span class="n">TemplateConfigurationFile</span><span class="p">(</span><span class="n">script_path</span> <span class="o">/</span> <span class="s1">&#39;my_book.rtt&#39;</span><span class="p">)</span>
+<span class="n">config</span> <span class="o">=</span> <span class="n">TemplateConfigurationFile</span><span class="p">(</span><span class="n">script_path</span> <span class="o">/</span> <span class="s1">'my_book.rtt'</span><span class="p">)</span>
 
-<span class="c1"># render the document to &#39;my_document.pdf&#39;</span>
+<span class="c1"># render the document to 'my_document.pdf'</span>
 <span class="n">document</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">document</span><span class="p">(</span><span class="n">document_tree</span><span class="p">)</span>
-<span class="n">document</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s1">&#39;my_document&#39;</span><span class="p">)</span>
+<span class="n">document</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s1">'my_document'</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <p>The <a class="reference internal" href="api/template.html#rinoh.template.TemplateConfiguration.document" title="rinoh.template.TemplateConfiguration.document (Python method) — Create a DocumentTemplate object based on the given document tree and this template configuration"><code class="xref py py-meth docutils literal notranslate"><span class="pre">TemplateConfiguration.document()</span></code></a> method creates a document

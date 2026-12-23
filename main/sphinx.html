@@ -1165,10 +1165,10 @@ These items will be available as document metadata and can be used in a
 <a class="reference internal" href="templates.html#custom-template"><span class="std std-ref">custom document template</span></a>.</p>
 <p>Example:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">rinoh_documents</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">&#39;manual&#39;</span><span class="p">,</span> <span class="n">toctree_only</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-         <span class="n">template</span><span class="o">=</span><span class="s1">&#39;manual.rtt&#39;</span><span class="p">,</span> <span class="n">logo</span><span class="o">=</span><span class="s1">&#39;logo.pdf&#39;</span><span class="p">),</span>
-    <span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="o">=</span><span class="s1">&#39;ref&#39;</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">&#39;reference&#39;</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">&#39;Reference Manual&#39;</span><span class="p">,</span>
-         <span class="n">template</span><span class="o">=</span><span class="s1">&#39;reference.rtt&#39;</span><span class="p">,</span> <span class="n">stamp</span><span class="o">=</span><span class="s1">&#39;DRAFT&#39;</span><span class="p">),</span>
+    <span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="o">=</span><span class="s1">'index'</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">'manual'</span><span class="p">,</span> <span class="n">toctree_only</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+         <span class="n">template</span><span class="o">=</span><span class="s1">'manual.rtt'</span><span class="p">,</span> <span class="n">logo</span><span class="o">=</span><span class="s1">'logo.pdf'</span><span class="p">),</span>
+    <span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="o">=</span><span class="s1">'ref'</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="s1">'reference'</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'Reference Manual'</span><span class="p">,</span>
+         <span class="n">template</span><span class="o">=</span><span class="s1">'reference.rtt'</span><span class="p">,</span> <span class="n">stamp</span><span class="o">=</span><span class="s1">'DRAFT'</span><span class="p">),</span>
 <span class="p">]</span>
 </code></pre></div>
 </div>
@@ -1182,12 +1182,12 @@ either a list of strings or a string containing comma-separated values. The
 target names should match those set in <a class="reference internal" href="#confval-rinoh_documents" title="rinoh_documents (Sphinx builder configuration value) — Determines which PDF documents to build. Its format is a list of dictionaries, one for each document to be generated. The supported keys for these dictionaries are listed below. Two of them are required:"><code class="xref std std-confval docutils literal notranslate"><span class="pre">rinoh_documents</span></code></a>.</p>
 <p>To render only the ‘manual’ target, you can set the following in
 <code class="docutils literal notranslate"><span class="pre">conf.py</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">rinoh_targets</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;manual&#39;</span><span class="p">]</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">rinoh_targets</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'manual'</span><span class="p">]</span>
 </code></pre></div>
 </div>
 <p>The same can be achieved from the command line using the by using the
 string form with <a class="reference external" href="https://www.sphinx-doc.org/en/master/man/sphinx-build.html#cmdoption-sphinx-build-D" title="(in Sphinx v9.3.0)"><code class="docutils literal notranslate"><span class="pre">sphinx-build</span> <span class="pre">-D</span></code></a>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">spinx</span><span class="o">-</span><span class="n">build</span> <span class="o">-</span><span class="n">b</span> <span class="n">rinoh</span> <span class="o">-</span><span class="n">D</span> <span class="n">rinoh_targets</span><span class="o">=</span><span class="s2">&quot;manual&quot;</span> <span class="n">source</span> <span class="n">build</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">spinx</span><span class="o">-</span><span class="n">build</span> <span class="o">-</span><span class="n">b</span> <span class="n">rinoh</span> <span class="o">-</span><span class="n">D</span> <span class="n">rinoh_targets</span><span class="o">=</span><span class="s2">"manual"</span> <span class="n">source</span> <span class="n">build</span>
 </code></pre></div>
 </div>
 </dd></dl>

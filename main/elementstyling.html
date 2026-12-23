@@ -1162,13 +1162,13 @@ an item body. For simple lists, the item body is typically a single
 however the root node of a tree of <em>inline elements</em>. This is an example
 paragraph in which several text styles are combined:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">Paragraph</span>
- <span class="o">|-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">&#39;Text with &#39;</span><span class="p">)</span>
- <span class="o">|-</span> <span class="n">MixedStyledText</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s1">&#39;emphasis&#39;</span><span class="p">)</span>
- <span class="o">|</span>   <span class="o">|-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">&#39;multiple &#39;</span><span class="p">)</span>
- <span class="o">|</span>   \<span class="o">-</span> <span class="n">MixedStyledText</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s1">&#39;strong&#39;</span><span class="p">)</span>
- <span class="o">|</span>       <span class="o">|-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">&#39;nested &#39;</span><span class="p">)</span>
- <span class="o">|</span>       \<span class="o">-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">&#39;styles&#39;</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s1">&#39;small caps&#39;</span><span class="p">)</span>
- \<span class="o">-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">&#39;.&#39;</span><span class="p">)</span>
+ <span class="o">|-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">'Text with '</span><span class="p">)</span>
+ <span class="o">|-</span> <span class="n">MixedStyledText</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s1">'emphasis'</span><span class="p">)</span>
+ <span class="o">|</span>   <span class="o">|-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">'multiple '</span><span class="p">)</span>
+ <span class="o">|</span>   \<span class="o">-</span> <span class="n">MixedStyledText</span><span class="p">(</span><span class="n">style</span><span class="o">=</span><span class="s1">'strong'</span><span class="p">)</span>
+ <span class="o">|</span>       <span class="o">|-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">'nested '</span><span class="p">)</span>
+ <span class="o">|</span>       \<span class="o">-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">'styles'</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s1">'small caps'</span><span class="p">)</span>
+ \<span class="o">-</span> <span class="n">SingleStyledText</span><span class="p">(</span><span class="s1">'.'</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <p>The visual representation of the words in this paragraph is determined by the
@@ -1202,7 +1202,7 @@ matches paragraphs at any level inside a table cell:</p>
 <p>To help avoid duplicating selector definitions, context selectors can reference
 other selectors defined in the same <a class="reference internal" href="#matchers"><span class="std std-ref">matcher</span></a> using
 <code class="xref py py-class docutils literal notranslate"><span class="pre">SelectorByName</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">SelectorByName</span><span class="p">(</span><span class="s1">&#39;definition term&#39;</span><span class="p">)</span> <span class="o">/</span> <span class="o">...</span> <span class="o">/</span> <span class="n">Paragraph</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">SelectorByName</span><span class="p">(</span><span class="s1">'definition term'</span><span class="p">)</span> <span class="o">/</span> <span class="o">...</span> <span class="o">/</span> <span class="n">Paragraph</span>
 </code></pre></div>
 </div>
 <p>Selectors can select all instances of <a class="reference internal" href="api/style.html#rinoh.style.Styled" title="rinoh.style.Styled (Python class) — A document element who's style can be configured."><code class="xref py py-class docutils literal notranslate"><span class="pre">Styled</span></code></a> subclasses. These
@@ -1214,7 +1214,7 @@ flowables (such as <a class="reference internal" href="api/table.html#rinoh.tabl
 have an optional <em>style</em> attribute which can be used when constructing a
 selector. This one selects all styled text elements with the <em>emphasis</em> style,
 for example:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">StyledText</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">&#39;emphasis&#39;</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">StyledText</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">'emphasis'</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <p>The <code class="xref py py-meth docutils literal notranslate"><span class="pre">Styled.like()</span></code> method can also match <strong>arbitrary attributes</strong> of
@@ -1242,7 +1242,7 @@ specific selector will win. For example:</p>
 <p>Specificity is represented as a 5-tuple. The last four elements represent the
 number of <em>location</em> (currently not used), <em>style</em>, <em>attribute</em> and <em>class</em>
 matches. Here are some selectors along with their specificity:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">StyledText</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">&#39;emphasis&#39;</span><span class="p">)</span>               <span class="c1"># specificity (0, 0, 1, 0, 1)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">StyledText</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">'emphasis'</span><span class="p">)</span>               <span class="c1"># specificity (0, 0, 1, 0, 1)</span>
 <span class="n">TableCell</span> <span class="o">/</span> <span class="o">...</span> <span class="o">/</span> <span class="n">Paragraph</span>               <span class="c1"># specificity (0, 0, 0, 0, 2)</span>
 <span class="n">TableCell</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="n">row_index</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">rowspan</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>    <span class="c1"># specificity (0, 0, 0, 2, 1)</span>
 </code></pre></div>
@@ -1279,11 +1279,11 @@ the <code class="xref py py-class docutils literal notranslate"><span class="pre
 labels to selectors:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">matcher</span> <span class="o">=</span> <span class="n">StyledMatcher</span><span class="p">()</span>
 <span class="o">...</span>
-<span class="n">matcher</span><span class="p">[</span><span class="s1">&#39;emphasis&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">StyledText</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">&#39;emphasis&#39;</span><span class="p">)</span>
-<span class="n">matcher</span><span class="p">[</span><span class="s1">&#39;chapter&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">Section</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">matcher</span><span class="p">[</span><span class="s1">&#39;list item number&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">ListItem</span> <span class="o">/</span> <span class="n">Paragraph</span>
-<span class="n">matcher</span><span class="p">[</span><span class="s1">&#39;nested line block&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GroupedFlowables</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">&#39;line block&#39;</span><span class="p">)</span>
-                                <span class="o">/</span> <span class="n">GroupedFlowables</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">&#39;line block&#39;</span><span class="p">))</span>
+<span class="n">matcher</span><span class="p">[</span><span class="s1">'emphasis'</span><span class="p">]</span> <span class="o">=</span> <span class="n">StyledText</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">'emphasis'</span><span class="p">)</span>
+<span class="n">matcher</span><span class="p">[</span><span class="s1">'chapter'</span><span class="p">]</span> <span class="o">=</span> <span class="n">Section</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">matcher</span><span class="p">[</span><span class="s1">'list item number'</span><span class="p">]</span> <span class="o">=</span> <span class="n">ListItem</span> <span class="o">/</span> <span class="n">Paragraph</span>
+<span class="n">matcher</span><span class="p">[</span><span class="s1">'nested line block'</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">GroupedFlowables</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">'line block'</span><span class="p">)</span>
+                                <span class="o">/</span> <span class="n">GroupedFlowables</span><span class="o">.</span><span class="n">like</span><span class="p">(</span><span class="s1">'line block'</span><span class="p">))</span>
 <span class="o">...</span>
 </code></pre></div>
 </div>
@@ -1295,11 +1295,11 @@ elements in documents:</p>
 <h2 id="style-sheets">Style Sheets<a class="headerlink" href="#style-sheets" title="Link to this heading">¶</a></h2>
 <p>A <a class="reference internal" href="api/style.html#rinoh.style.StyleSheet" title="rinoh.style.StyleSheet (Python class) — Dictionary storing a collection of related styles by name."><code class="xref py py-class docutils literal notranslate"><span class="pre">StyleSheet</span></code></a> takes a <a class="reference internal" href="api/style.html#rinoh.style.StyledMatcher" title="rinoh.style.StyledMatcher (Python class) — Dictionary mapping labels to selectors."><code class="xref py py-class docutils literal notranslate"><span class="pre">StyledMatcher</span></code></a> to provide element
 labels to assign style properties to:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">styles</span> <span class="o">=</span> <span class="n">StyleSheet</span><span class="p">(</span><span class="s1">&#39;IEEE&#39;</span><span class="p">,</span> <span class="n">matcher</span><span class="o">=</span><span class="n">matcher</span><span class="p">)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">styles</span> <span class="o">=</span> <span class="n">StyleSheet</span><span class="p">(</span><span class="s1">'IEEE'</span><span class="p">,</span> <span class="n">matcher</span><span class="o">=</span><span class="n">matcher</span><span class="p">)</span>
 <span class="o">...</span>
-<span class="n">styles</span><span class="p">[</span><span class="s1">&#39;strong&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">TextStyle</span><span class="p">(</span><span class="n">font_weight</span><span class="o">=</span><span class="n">BOLD</span><span class="p">)</span>
-<span class="n">styles</span><span class="p">(</span><span class="s1">&#39;emphasis&#39;</span><span class="p">,</span> <span class="n">font_slant</span><span class="o">=</span><span class="n">ITALIC</span><span class="p">)</span>
-<span class="n">styles</span><span class="p">(</span><span class="s1">&#39;nested line block&#39;</span><span class="p">,</span> <span class="n">margin_left</span><span class="o">=</span><span class="mf">0.5</span><span class="o">*</span><span class="n">CM</span><span class="p">)</span>
+<span class="n">styles</span><span class="p">[</span><span class="s1">'strong'</span><span class="p">]</span> <span class="o">=</span> <span class="n">TextStyle</span><span class="p">(</span><span class="n">font_weight</span><span class="o">=</span><span class="n">BOLD</span><span class="p">)</span>
+<span class="n">styles</span><span class="p">(</span><span class="s1">'emphasis'</span><span class="p">,</span> <span class="n">font_slant</span><span class="o">=</span><span class="n">ITALIC</span><span class="p">)</span>
+<span class="n">styles</span><span class="p">(</span><span class="s1">'nested line block'</span><span class="p">,</span> <span class="n">margin_left</span><span class="o">=</span><span class="mf">0.5</span><span class="o">*</span><span class="n">CM</span><span class="p">)</span>
 <span class="o">...</span>
 </code></pre></div>
 </div>
@@ -1331,7 +1331,7 @@ attribute. The style for enumerated lists is defined like this, for example:</p>
 <span class="na">ordered</span><span class="o">=</span><span class="s">true</span>
 <span class="na">flowable_spacing</span><span class="o">=</span><span class="s">5pt</span>
 <span class="na">number_format</span><span class="o">=</span><span class="s">NUMBER</span>
-<span class="na">label_suffix</span><span class="o">=</span><span class="s">&#39;)&#39;</span>
+<span class="na">label_suffix</span><span class="o">=</span><span class="s">')'</span>
 </code></pre></div>
 </div>
 <p>Since this is an enumerated list, <em>ordered</em> is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>. <em>number_format</em>
@@ -1379,10 +1379,10 @@ constructing selectors in a Python source code (see <a class="reference internal
 number of important differences. A <a class="reference internal" href="api/style.html#rinoh.style.Styled" title="rinoh.style.Styled (Python class) — A document element who's style can be configured."><code class="xref py py-class docutils literal notranslate"><span class="pre">Styled</span></code></a> subclass name followed by
 parentheses represents a simple class selector (without context). Arguments to
 be passed to <code class="xref py py-meth docutils literal notranslate"><span class="pre">Styled.like()</span></code> can be included within the parentheses.</p>
-<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><code><span class="k">[special text : StyledText(&#39;special&#39;)]</span>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><code><span class="k">[special text : StyledText('special')]</span>
 <span class="na">font_color</span><span class="o">=</span><span class="c1">#FF00FF</span>
 
-<span class="k">[accept button : InlineImage(filename=&#39;images/ok_button.png&#39;)]</span>
+<span class="k">[accept button : InlineImage(filename='images/ok_button.png')]</span>
 <span class="na">baseline</span><span class="o">=</span><span class="s">20%</span>
 </code></pre></div>
 </div>
@@ -1393,14 +1393,14 @@ base style for other style definitions (see <a class="reference internal" href="
 <p>As in Python source code, context selectors are constructed using forward
 slashes (<code class="docutils literal notranslate"><span class="pre">/</span></code>) and the ellipsis (<code class="docutils literal notranslate"><span class="pre">...</span></code>). Another selector can be referenced
 in a context selector by enclosing its name in single or double quotes.</p>
-<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><code><span class="k">[admonition title colon : Admonition / ... / StyledText(&#39;colon&#39;)]</span>
+<div class="highlight-ini notranslate"><div class="highlight"><pre><span></span><code><span class="k">[admonition title colon : Admonition / ... / StyledText('colon')]</span>
 <span class="na">font_size</span><span class="o">=</span><span class="s">10pt</span>
 
-<span class="k">[chapter title : LabeledFlowable(&#39;chapter title&#39;)]</span>
+<span class="k">[chapter title : LabeledFlowable('chapter title')]</span>
 <span class="na">label_spacing</span><span class="o">=</span><span class="s">1cm</span>
 <span class="na">align_baselines</span><span class="o">=</span><span class="s">false</span>
 
-<span class="k">[chapter title number : &#39;chapter title&#39; / Paragraph(&#39;number&#39;)]</span>
+<span class="k">[chapter title number : 'chapter title' / Paragraph('number')]</span>
 <span class="na">font_size</span><span class="o">=</span><span class="s">96pt</span>
 <span class="na">text_align</span><span class="o">=</span><span class="s">right</span>
 </code></pre></div>
@@ -1464,7 +1464,7 @@ inherits all properties from <em>heading level 1</em>, overriding only the
 <span class="na">space_above</span><span class="o">=</span><span class="s">18pt</span>
 <span class="na">space_below</span><span class="o">=</span><span class="s">12pt</span>
 <span class="na">number_format</span><span class="o">=</span><span class="s">NUMBER</span>
-<span class="na">label_suffix</span><span class="o">=</span><span class="s">&#39; &#39;</span>
+<span class="na">label_suffix</span><span class="o">=</span><span class="s">' '</span>
 
 <span class="k">[unnumbered heading level 1]</span>
 <span class="na">base</span><span class="o">=</span><span class="s">heading level 1</span>
@@ -1511,56 +1511,56 @@ Each style name is followed by the (file)name of the top-most stylesheet where
 it is defined (within brackets) and the name of its base style (after <code class="docutils literal notranslate"><span class="pre">&gt;</span></code>).</p>
 <p>Here is an example excerpt from a style log:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span><code>...
-  Paragraph(&#39;January 03, 2012&#39;, style=&#39;title page date&#39;)
+  Paragraph('January 03, 2012', style='title page date')
        &gt; (0,0,1,0,2) title page date [Sphinx] &gt; DEFAULT
          (0,0,0,0,2) body [Sphinx] &gt; default
-    SingleStyledText(&#39;January 03, 2012&#39;)
+    SingleStyledText('January 03, 2012')
 ---------------------------------- page 3 ----------------------------------
-#### FootnoteContainer(&#39;footnotes&#39;)
+#### FootnoteContainer('footnotes')
   StaticGroupedFlowables()
-#### DownExpandingContainer(&#39;floats&#39;)
+#### DownExpandingContainer('floats')
   StaticGroupedFlowables()
-#### ChainedContainer(&#39;column1&#39;)
-  DocumentTree(id=&#39;restructuredtext-demonstration&#39;)
-    Section(id=&#39;structural-elements&#39;)           demo.txt:62 &lt;section&gt;
+#### ChainedContainer('column1')
+  DocumentTree(id='restructuredtext-demonstration')
+    Section(id='structural-elements')           demo.txt:62 &lt;section&gt;
          &gt; (0,0,0,1,4) content chapter [Sphinx] &gt; chapter
            (0,0,0,1,2) chapter [Sphinx] &gt; DEFAULT
-      Heading(&#39;1 Structural Elements&#39;)          demo.txt:62 &lt;title&gt;
+      Heading('1 Structural Elements')          demo.txt:62 &lt;title&gt;
            &gt; (0,0,0,1,2) heading level 1 [Sphinx] &gt; DEFAULT
              (0,0,0,0,2) other heading levels [Sphinx] &gt; heading level 5
-        MixedStyledText(&#39;1 &#39;)
-          SingleStyledText(&#39;1&#39;)
-          SingleStyledText(&#39; &#39;)
-        SingleStyledText(&#39;Structural Elements&#39;)
-      Paragraph(&#39;A paragraph.&#39;)                 demo.txt:64 &lt;paragraph&gt;
+        MixedStyledText('1 ')
+          SingleStyledText('1')
+          SingleStyledText(' ')
+        SingleStyledText('Structural Elements')
+      Paragraph('A paragraph.')                 demo.txt:64 &lt;paragraph&gt;
            &gt; (0,0,0,0,2) body
-        MixedStyledText(&#39;A paragraph.&#39;)
-          SingleStyledText(&#39;A paragraph.&#39;)
-      List(style=&#39;bulleted&#39;)                    demo.txt:124 &lt;bullet_list&gt;
+        MixedStyledText('A paragraph.')
+          SingleStyledText('A paragraph.')
+      List(style='bulleted')                    demo.txt:124 &lt;bullet_list&gt;
            &gt; (0,0,1,0,2) bulleted list [Sphinx] &gt; enumerated list
         ListItem()                              None:None &lt;list_item&gt;
              x (0,0,1,0,4) bulleted list item
-          ListItemLabel(&#39;•&#39;)
+          ListItemLabel('•')
                &gt; (0,0,1,0,6) bulleted list item label [Sphinx] &gt; list item label
                  (0,0,0,0,2) list item label [Sphinx] &gt; default
-            SingleStyledText(&#39;•&#39;)
+            SingleStyledText('•')
           StaticGroupedFlowables()
                &gt; (0,0,0,0,3) list item body [Sphinx] &gt; DEFAULT
-            Paragraph(&#39;A bullet list&#39;)          demo.txt:124 &lt;paragraph&gt;
+            Paragraph('A bullet list')          demo.txt:124 &lt;paragraph&gt;
                  &gt; (0,0,0,0,5) list item paragraph [Sphinx] &gt; default
                    (0,0,0,0,2) body [Sphinx] &gt; default
-              MixedStyledText(&#39;A bullet list&#39;)
-                MixedStyledText(&#39;A bullet list&#39;)
-                  SingleStyledText(&#39;A bullet list&#39;)
-            List(style=&#39;bulleted&#39;)              demo.txt:126 &lt;bullet_list&gt;
+              MixedStyledText('A bullet list')
+                MixedStyledText('A bullet list')
+                  SingleStyledText('A bullet list')
+            List(style='bulleted')              demo.txt:126 &lt;bullet_list&gt;
                  &gt; (0,0,1,0,5) nested bulleted list [Sphinx] &gt; bulleted list
                    (0,0,1,0,2) bulleted list [Sphinx] &gt; enumerated list
               ListItem()                        None:None &lt;list_item&gt;
                    x (0,0,1,0,4) bulleted list item
-                ListItemLabel(&#39;•&#39;)
+                ListItemLabel('•')
                      &gt; (0,0,1,0,6) bulleted list item label [Sphinx] &gt; list item label
                        (0,0,0,0,2) list item label [Sphinx] &gt; default
-                  SingleStyledText(&#39;•&#39;)
+                  SingleStyledText('•')
                 StaticGroupedFlowables()
                      &gt; (0,0,0,0,3) list item body [Sphinx] &gt; DEFAULT
 ...

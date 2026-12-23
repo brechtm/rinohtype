@@ -1218,7 +1218,7 @@ sections for examples)</p></li>
 <p>This creates a <em>lightweight</em> tag, which is sufficient for a normal release.
 To use the <code class="docutils literal notranslate"><span class="pre">[skip]</span></code> or <code class="docutils literal notranslate"><span class="pre">[force]</span></code> markers (see below), you need to
 create an <em>annotated</em> tag instead:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v<span class="k">$(</span>poetry<span class="w"> </span>version<span class="w"> </span>--short<span class="k">)</span><span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;[skip]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v<span class="k">$(</span>poetry<span class="w"> </span>version<span class="w"> </span>--short<span class="k">)</span><span class="w"> </span>-m<span class="w"> </span><span class="s2">"[skip]"</span>
 </code></pre></div>
 </div>
 </li>
@@ -1241,7 +1241,7 @@ changes.</p>
 </dd>
 </dl>
 <p>To use one of these markers, create an <em>annotated</em> tag:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v<span class="k">$(</span>poetry<span class="w"> </span>version<span class="w"> </span>--short<span class="k">)</span><span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;[skip]&quot;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v<span class="k">$(</span>poetry<span class="w"> </span>version<span class="w"> </span>--short<span class="k">)</span><span class="w"> </span>-m<span class="w"> </span><span class="s2">"[skip]"</span>
 git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>v<span class="k">$(</span>poetry<span class="w"> </span>version<span class="w"> </span>--short<span class="k">)</span>
 </code></pre></div>
 </div>

@@ -999,8 +999,8 @@ perform a second rendering pass.</p>
 <p>If your Sphinx project is already configured for the LaTeX builder, rinohtype
 will happily interpret <a class="reference external" href="https://www.sphinx-doc.org/en/master/usage/configuration.html#confval-latex_documents" title="(in Sphinx v9.3.0)"><code class="docutils literal notranslate"><span class="pre">latex_documents</span></code></a>. Otherwise, you need
 to set the <a class="reference internal" href="sphinx.html#confval-rinoh_documents" title="rinoh_documents (Sphinx builder configuration value) — Determines which PDF documents to build. Its format is a list of dictionaries, one for each document to be generated. The supported keys for these dictionaries are listed below. Two of them are required:"><code class="xref std std-confval docutils literal notranslate"><span class="pre">rinoh_documents</span></code></a> configuration option:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">rinoh_documents</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="o">=</span><span class="s1">&#39;index&#39;</span><span class="p">,</span>        <span class="c1"># top-level file (index.rst)</span>
-                        <span class="n">target</span><span class="o">=</span><span class="s1">&#39;manual&#39;</span><span class="p">)]</span>   <span class="c1"># output file (manual.pdf)</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><code><span class="n">rinoh_documents</span> <span class="o">=</span> <span class="p">[</span><span class="nb">dict</span><span class="p">(</span><span class="n">doc</span><span class="o">=</span><span class="s1">'index'</span><span class="p">,</span>        <span class="c1"># top-level file (index.rst)</span>
+                        <span class="n">target</span><span class="o">=</span><span class="s1">'manual'</span><span class="p">)]</span>   <span class="c1"># output file (manual.pdf)</span>
 </code></pre></div>
 </div>
 <p>The dictionary accepts optional keys in addition to the required <em>doc</em> and
@@ -1026,12 +1026,12 @@ frontend, a document template and a style sheet:</p>
 
 <span class="c1"># the parser builds a rinohtype document tree</span>
 <span class="n">parser</span> <span class="o">=</span> <span class="n">ReStructuredTextReader</span><span class="p">()</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">&#39;my_document.rst&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s1">'my_document.rst'</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
     <span class="n">document_tree</span> <span class="o">=</span> <span class="n">parser</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
 
-<span class="c1"># render the document to &#39;my_document.pdf&#39;</span>
+<span class="c1"># render the document to 'my_document.pdf'</span>
 <span class="n">document</span> <span class="o">=</span> <span class="n">Article</span><span class="p">(</span><span class="n">document_tree</span><span class="p">)</span>
-<span class="n">document</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s1">&#39;my_document&#39;</span><span class="p">)</span>
+<span class="n">document</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="s1">'my_document'</span><span class="p">)</span>
 </code></pre></div>
 </div>
 <p>This basic application can be customized to your specific requirements by
@@ -1047,20 +1047,20 @@ turn can also have children, and so on; together they form a tree.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rinoh.styleds</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
 
 <span class="n">document_tree</span> <span class="o">=</span> <span class="n">DocumentTree</span><span class="p">(</span>
-                    <span class="p">[</span><span class="n">Paragraph</span><span class="p">(</span><span class="s1">&#39;My Document&#39;</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s1">&#39;title&#39;</span><span class="p">),</span> <span class="c1"># metadata!</span>
-                     <span class="n">Section</span><span class="p">([</span><span class="n">Heading</span><span class="p">(</span><span class="s1">&#39;First Section&#39;</span><span class="p">),</span>
-                              <span class="n">Paragraph</span><span class="p">(</span><span class="s1">&#39;This is a paragraph with some &#39;</span>
-                                        <span class="o">+</span> <span class="n">StyledText</span><span class="p">(</span><span class="s1">&#39;emphasized text&#39;</span><span class="p">,</span>
-                                                     <span class="n">style</span><span class="o">=</span><span class="s1">&#39;emphasis&#39;</span><span class="p">)</span>
-                                        <span class="o">+</span> <span class="s1">&#39; and an &#39;</span>
-                                        <span class="o">+</span> <span class="n">InlineImage</span><span class="p">(</span><span class="s1">&#39;image.pdf&#39;</span><span class="p">)),</span>
-                              <span class="n">Section</span><span class="p">([</span><span class="n">Heading</span><span class="p">(</span><span class="s1">&#39;A subsection&#39;</span><span class="p">),</span>
-                                       <span class="n">Paragraph</span><span class="p">(</span><span class="s1">&#39;Another paragraph&#39;</span><span class="p">)</span>
+                    <span class="p">[</span><span class="n">Paragraph</span><span class="p">(</span><span class="s1">'My Document'</span><span class="p">,</span> <span class="n">style</span><span class="o">=</span><span class="s1">'title'</span><span class="p">),</span> <span class="c1"># metadata!</span>
+                     <span class="n">Section</span><span class="p">([</span><span class="n">Heading</span><span class="p">(</span><span class="s1">'First Section'</span><span class="p">),</span>
+                              <span class="n">Paragraph</span><span class="p">(</span><span class="s1">'This is a paragraph with some '</span>
+                                        <span class="o">+</span> <span class="n">StyledText</span><span class="p">(</span><span class="s1">'emphasized text'</span><span class="p">,</span>
+                                                     <span class="n">style</span><span class="o">=</span><span class="s1">'emphasis'</span><span class="p">)</span>
+                                        <span class="o">+</span> <span class="s1">' and an '</span>
+                                        <span class="o">+</span> <span class="n">InlineImage</span><span class="p">(</span><span class="s1">'image.pdf'</span><span class="p">)),</span>
+                              <span class="n">Section</span><span class="p">([</span><span class="n">Heading</span><span class="p">(</span><span class="s1">'A subsection'</span><span class="p">),</span>
+                                       <span class="n">Paragraph</span><span class="p">(</span><span class="s1">'Another paragraph'</span><span class="p">)</span>
                                       <span class="p">])</span>
                              <span class="p">]),</span>
-                     <span class="n">Section</span><span class="p">([</span><span class="n">Heading</span><span class="p">(</span><span class="s1">&#39;Second Section&#39;</span><span class="p">),</span>
-                              <span class="n">List</span><span class="p">([</span><span class="n">Paragraph</span><span class="p">(</span><span class="s1">&#39;a list item&#39;</span><span class="p">),</span>
-                                    <span class="n">Paragraph</span><span class="p">(</span><span class="s1">&#39;another list item&#39;</span><span class="p">)</span>
+                     <span class="n">Section</span><span class="p">([</span><span class="n">Heading</span><span class="p">(</span><span class="s1">'Second Section'</span><span class="p">),</span>
+                              <span class="n">List</span><span class="p">([</span><span class="n">Paragraph</span><span class="p">(</span><span class="s1">'a list item'</span><span class="p">),</span>
+                                    <span class="n">Paragraph</span><span class="p">(</span><span class="s1">'another list item'</span><span class="p">)</span>
                                    <span class="p">])</span>
                              <span class="p">])</span>
                     <span class="p">])</span>
