@@ -1,6 +1,6 @@
 [project]
 name = "rinohtype"
-version = "0.5.7"
+version = "0.5.8"
 description = "The Python document processor"
 authors = [
     {name = "Brecht Machiels", email = "brecht@mos6581.org"},

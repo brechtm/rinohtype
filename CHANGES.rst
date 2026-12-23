@@ -14,6 +14,18 @@ Release History
     .. __: https://semver.org/
 
 
+Release 0.5.8 (in development)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+New Features:
+
+
+Changed:
+
+
+Fixed:
+
+
 Release 0.5.7 (2026-12-23)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
